@@ -14,6 +14,7 @@ urlpatterns = [
     path("delete_event/<int:id_event>/", views.delete_event, name="delete_event"),
     path("register_client/<int:id_event>/", views.register_client, name="register_client"),
     path("ticket_generate/<int:id_event>/", views.ticket_generate, name="ticket_generate"),
+    path("ticket/<str:id_ticket>/", views.ticket, name="ticket"),
     
     # USER
     path("list_user/", views.list_user, name="list_user"),

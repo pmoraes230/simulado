@@ -16,3 +16,7 @@
 .line {
     border: 3px solid var(--azul);
 }
+
+.image_event {
+    width: 306px;
+}

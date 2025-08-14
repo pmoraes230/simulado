@@ -5,6 +5,8 @@
 {% block header %}
 {% if user_role == "Validador" %}
 {% include "partials/header/header_validation.html" %}
+{% elif user_role == "Vendedor" %}
+{% include "partials/header/header_validation.html" %}
 {% else %}
 {% include "partials/header/header.html" %}
 {% endif %}

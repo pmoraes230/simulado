@@ -2,10 +2,14 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.hashers import make_password, check_password
 from django.contrib.auth import logout
 from django.db.models import Q
+from django.template.loader import render_to_string
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 from django.contrib import messages
 from . import models
 from django.utils import timezone
 import uuid
+import pdfkit
 
 # Create your views here.
 def get_use_request(request):
@@ -87,6 +91,9 @@ def details_event(request, id_event):
                 return redirect("deteils_event", id_event=id_event)
             else:
                 messages.success(request, f"{search_client.count()} encontrado no sistema com nome pesquisado")
+        else:
+            messages.info(request, "Insira um nome para pesquisa")
+            return redirect("deteils_event", id_event=id_event)
     if request.method == "POST" and "client_id" in request.POST:
         client_id = request.POST.get("id_client")
         request.session['client_id'] = client_id
@@ -167,6 +174,29 @@ def ticket_generate(request, id_event):
         'tickets': tickets
     })
     return render(request, "event/tickets.html", context)
+
+def ticket(request, id_ticket):
+    ticket = get_object_or_404(models.Ticket, ticket_id=id_ticket)
+    html = render_to_string("event/ticket_generate.html", {'ticket': ticket})
+
+    options = {
+        'page-size': 'Letter',
+        'margin-top': '0.75in',
+        'margin-right': '0.75in',
+        'margin-bottom': '0.75in',
+        'margin-left': '0.75in',
+        'encoding': "UTF-8",
+    }
+    
+    try:
+        config = pdfkit.configuration(wkhtmltopdf='C:\\Program Files\\wkhtmltopdf\\bin\\wkhtmltopdf.exe')
+        pdf = pdfkit.from_string(html, options=options, configuration=config)
+        response = HttpResponse(pdf, mimetype='text/plain')
+        response['Content-Disposition'] = f'attachment; filename={ticket.ticket_id}.pdf'
+    except ValueError as ve:
+        messages.error(request, f"Erro ao emitir ingresso em pdf {str(ve)}")
+        return redirect("ticket_generate", id_event=ticket.event.id)
+
 
 def register_event(request):
     context = get_use_request(request)

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<main class="container">
+    <div class="row">
+        <div class="col-sm-4 mb-3 mb-sm-0">
+            <div class="card mb-3 mt-4 border_laranja">
+                <div class="card-body">
+                    <h3 class="h3 color_azul">Ingresso</h3>
+                    <h5 class="card-title color_rosa">Nome do cliente: <span class="color_preto">{{ ticket.client.name }}</span>
+                    </h5>
+                    <h6 class="card-text color_rosa">Evento: <span class="color_preto">{{ ticket.event.name }}</span></h6>
+                    <h6 class="card-text color_rosa">Setor comprado: <span class="color_preto">{{ ticket.sector.name }}</span></h6>
+                    <h6 class="card-text color_rosa">Data de emissão: <span class="color_preto">{{ ticket.date_issue|date:"d/m/Y H:i" }}</span></h6>
+                    <h6 class="card-text color_rosa">Status do ingresso: <span class="color_preto">{{ ticket.status }}</span></h6>
+                    <h6 class="card-text color_rosa">ID do ingresso: <span class="color_preto">{{ ticket.ticket_id }}</span></h6>
+                    <a href="{% url "deteils_event" ticket.event.id %}" class="btn btn_rosa color_preto">Voltar a tela de evento</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}
+{% block scripts %}
+<scripts>
+    
+</script>
+{% endblock %}

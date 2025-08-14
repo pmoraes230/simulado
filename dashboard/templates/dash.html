@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "style/details_event.css" %}">
+{% endblock %}
+
+{% block content %}
+{% block header %}
+{% if user_role == "Validador" %}
+{% include "partials/header/header_validation.html" %}
+{% else %}
+{% include "partials/header/header.html" %}
+{% endif %}
+{% endblock %}
+
+<main class="container">
+    {% if messages %}
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 color_azul" id="messageModalLabel">Aviso</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        {% for message in messages %}
+                        <li class="{{ message.tags }} color_azul">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn_verde color_preto" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <h1 class="text-center h1 color_azul mt-4">Dashboard</h1>
+    <form action="#" method="post" class="container_form">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="name_event" class="form-label color_azul">Pesquise o nome do evento</label>
+            <input type="text" class="form-control color_azul border_laranja" name="name_event" id="name_event" placeholder="Insira o nome do evento">
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn_verde color_preto">Pesquisar</button>
+        </div>
+    </form>
+
+    {% if event %}
+    <div class="d-flex mt-4">
+        <div class="image_event">
+            {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.name }}">
+            {% else %}
+            <img src="{% static "images/default.jpg" %}" alt="image_default" class="image">
+            {% endif %}
+        </div>
+        <div class="inf_event">
+            <h1 class="h1 color_azul">{{ event.name }}</h1>
+            <div class="inf_date mt-3">
+                <div class="inf">
+                    <p class="h5 color_azul">{{ event.date|date:"d/m/Y" }}</p>
+                </div>
+                <div class="inf">
+                    <p class="h5 color_azul">{{ event.hour|time:"H:i" }}</p>
+                </div>
+            </div>
+            <div class="description w-50 mt-4">
+                <p class="color_preto">{{ event.description }}</p>
+            </div>
+            <div class="line"></div>
+        </div>
+    </div>
+    {% endif %}
+</main>
+
+
+{% endblock %}
+{% block footer %}
+{% include "partials/footer/footer.html" %}
+{% endblock %}

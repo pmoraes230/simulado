@@ -8,7 +8,7 @@
 {% block content %}
 {% block header %}
 {% if user_role == "Vendedor" %}
-{% include "partials/header/header_validation.html" %}
+{% include "partials/header/header_vendedor.html" %}
 {% else %}
 {% include "partials/header/header.html" %}
 {% endif %}
@@ -37,7 +37,7 @@
         </div>
     </div>
     {% endif %}
-
+    
     <div id="carouselExampleAutoplaying" class="carousel slide mt-3" data-bs-ride="carousel">
         <div class="carousel-inner">
             <div class="carousel-item active">

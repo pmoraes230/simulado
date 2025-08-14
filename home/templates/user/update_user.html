@@ -50,7 +50,7 @@
             <select name="profile" id="profile" class="form-select color_azul border_laranja">
                 <option value="" selected disabled>Selecione o perfil do usuário</option>
                 {% for profile in profiles %}
-                    {% if user.profile.name == profile.name %}
+                    {% if profile.id == user.profile.id %}
                     <option value="{{ profile.id }}" select>{{ profile.name }}</option>
                     {% else %}
                     <option value="{{ profile.id }}">{{ profile.name }}</option>

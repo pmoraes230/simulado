@@ -39,7 +39,7 @@
     <div class="d-flex mt-4">
         <div class="image_event">
             {% if event.image %}
-            <img src="{{ event.image.url }}" alt="{{ event.name }}">
+            <img src="{{ event.image.url }}" alt="{{ event.name }}" class="image_event">
             {% else %}
             <img src="{% static " images/default.jpg" %}" alt="image_default" class="image">
             {% endif %}
