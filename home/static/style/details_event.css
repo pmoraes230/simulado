@@ -1,0 +1,18 @@
+.d-flex {
+    gap: 5%;
+}
+
+.inf {
+    background-color: var(--amarelo);
+    padding: 10px 5px;
+    border-radius: 10px;
+}
+
+.inf_date {
+    display: flex;
+    gap: 1%;
+}
+
+.line {
+    border: 3px solid var(--azul);
+}

@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --azul: #1331A1;
+    --rosa: #F31366;
+    --laranja: #F44528;
+    --amarelo: #F8B62F;
+    --verde: #A2CA02;
+    --cinza: #F6F6F6;
+    --preto: #242424;
+}
+
+body {
+    background-color: var(--cinza);
+    font-family: "Roboto Condensed", sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+main {
+    flex-grow: 1;
+}
+
+.color_azulHover {
+    color: var(--azul);
+}
+
+.color_azulHover:hover {
+    color: #081750;
+}
+
+.color_azul {
+    color: var(--azul);
+}
+
+.color_rosa {
+    color: var(--rosa);
+}
+
+.color_preto {
+    color: var(--preto);
+}
+
+.color_amarelo {
+    color: var(--amarelo);
+}
+
+.btn_verde {
+    border: 2px solid var(--verde);
+    background-color: transparent;
+}
+
+
+.btn_verde:hover {
+    box-shadow: 0 4px 4px 0 var(--verde);
+}
+
+.btn_rosa {
+    border: 2px solid var(--rosa);
+    background-color: transparent;
+}
+
+.btn_rosa:hover {
+    box-shadow: 0 4px 4px 0 var(--rosa);
+}
+
+.btn_azul {
+    border: 2px solid var(--azul);
+    background-color: transparent;
+}
+
+.btn_azul:hover {
+    box-shadow: 0 4px 4px 0 var(--azul);
+}
+
+.btn_laranja {
+    border: 2px solid var(--laranja);
+    background-color: transparent;
+}
+
+.btn_laranja:hover {
+    box-shadow: 0 4px 4px 0 var(--laranja);
+}
+
+.border_laranja {
+    border: 2px solid var(--laranja);
+    border-radius: 20px;
+}
+
+.icon_header {
+    margin: 0 5rem;
+}
+
+.space_menu {
+    margin-left: 40%;
+}
+
+.line_top {
+    padding: 1rem 0;
+    border-top: 3px solid var(--azul);
+}
+
+.space_menu_validation {
+    margin-left: 65%;
+}

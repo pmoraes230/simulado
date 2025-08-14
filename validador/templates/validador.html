@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% block header %}
+{% if user_role == "Validador" %}
+{% include "partials/header/header_validation.html" %}
+{% else %}
+{% include "partials/header/header.html" %}
+{% endif %}
+{% endblock %}
+
+<main class="container">
+    {% if messages %}
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 color_azul" id="messageModalLabel">Aviso</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        {% for message in messages %}
+                        <li class="{{ message.tags }} color_azul">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn_verde color_preto" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <h1 class="text-center h1 color_azul mt-4">Validador</h1>
+    <form action="#" method="post" class="container_form">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="input_ticket" class="form-label color_azul">Código do ingresso</label>
+            <input type="text" class="form-control color_azul border_laranja" name="input_ticket" id="input_ticket" placeholder="Insira o código do ingresso">
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn_verde color_preto">Validar ingresso</button>
+        </div>
+    </form>
+</main>
+
+
+{% endblock %}
+{% block footer %}
+{% include "partials/footer/footer.html" %}
+{% endblock %}

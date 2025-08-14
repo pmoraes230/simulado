@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "style/home.css" %}">
+{% endblock %}
+
+{% block content %}
+{% block header %}
+{% if user_role == "Vendedor" %}
+{% include "partials/header/header_validation.html" %}
+{% else %}
+{% include "partials/header/header.html" %}
+{% endif %}
+{% endblock %}
+
+<main class="container">
+    {% if messages %}
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 color_azul" id="messageModalLabel">Aviso</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        {% for message in messages %}
+                        <li class="{{ message.tags }} color_azul">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn_verde color_preto" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div id="carouselExampleAutoplaying" class="carousel slide mt-3" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{% static "images/carousel1.png" %}" class="d-block w-100" alt="image_carousel">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static "images/carousel2.png" %}" class="d-block w-100" alt="image_carousel">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static "images/carousel3.png" %}" class="d-block w-100" alt="image_carousel">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <div class="container_card mt-4">
+        <h1 class="text-center h1 color_azul">Eventos em destaque</h1>
+        <div class="row">
+            {% for event in events %}
+            <div class="col-sm-4 mb-3 mb-sm-0">
+                <div class="card">
+                    <div class="card-body header_card">
+                        <h3 class="h3 color_amarelo">Senac music Hall</h3>
+                    </div>
+                    <div class="image_card">
+                        {% if event.image %}
+                            <img src="{{ event.image.url }}" alt="{{ event.name }}" class="image">
+                        {% else %}
+                            <img src="{% static "images/default.jpg" %}" alt="image_default" class="image">
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h1 class="h1 color_azul font_strong">{{ event.name }} -</h1>
+                        <h3 class="h3 color_azul font_strong">{{ event.date|date:"d/m/Y" }}</h3>
+                        <a href="{% url "deteils_event" event.id %}" class="btn btn_verde color_preto">Comprar ingresso</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+
+{% endblock %}
+{% block footer %}
+{% include "partials/footer/footer.html" %}
+{% endblock %}

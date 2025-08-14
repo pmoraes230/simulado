@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "style/details_event.css" %}">
+{% endblock %}
+
+{% block content %}
+{% block header %}
+{% include "partials/header/header.html" %}
+{% endblock %}
+
+<main class="container">
+    {% if messages %}
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 color_azul" id="messageModalLabel">Aviso</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        {% for message in messages %}
+                        <li class="{{ message.tags }} color_azul">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn_verde color_preto" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="d-flex mt-4">
+        <div class="image_event">
+            {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.name }}">
+            {% else %}
+            <img src="{% static " images/default.jpg" %}" alt="image_default" class="image">
+            {% endif %}
+        </div>
+        <div class="inf_event">
+            <h1 class="h1 color_azul">{{ event.name }}</h1>
+            <div class="inf_date mt-3">
+                <div class="inf">
+                    <p class="h5 color_azul">{{ event.date|date:"d/m/Y" }}</p>
+                </div>
+                <div class="inf">
+                    <p class="h5 color_azul">{{ event.hour|time:"H:i" }}</p>
+                </div>
+            </div>
+            <div class="description w-50 mt-4">
+                <p class="color_preto">{{ event.description }}</p>
+            </div>
+            <div class="line"></div>
+            {% if user_role == "Administrador" %}
+            <div class="buttons mt-2">
+                <a href="{% url "deteils_event" event.id %}" class="btn btn_verde color_preto">Voltar ao evento</a>
+                <a href="{% url "delete_event" event.id %}" class="btn btn_rosa color_preto">Apagar evento</a>
+                <a href="{% url "update_setor" event.id %}" class="btn btn_azul color_preto">Editar evento</a>
+                <a href="{% url "list_sector" event.id %}" class="btn btn_laranja color_preto">Setores</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row">
+        {% for ticket in tickets %}
+        <div class="col-sm-4 mb-3 mb-sm-0">
+            <div class="card mb-3 mt-4 border_laranja">
+                <div class="card-body">
+                    <h3 class="h3 color_azul">Ingresso</h3>
+                    <h5 class="card-title color_rosa">Nome do cliente: <span class="color_preto">{{ ticket.client.name }}</span>
+                    </h5>
+                    <h6 class="card-text color_rosa">Evento: <span class="color_preto">{{ ticket.event.name }}</span></h6>
+                    <h6 class="card-text color_rosa">Setor comprado: <span class="color_preto">{{ ticket.sector.name }}</span></h6>
+                    <h6 class="card-text color_rosa">Data de emissão: <span class="color_preto">{{ ticket.date_issue|date:"d/m/Y H:i" }}</span></h6>
+                    <h6 class="card-text color_rosa">Status do ingresso: <span class="color_preto">{{ ticket.status }}</span></h6>
+                    <h6 class="card-text color_rosa">ID do ingresso: <span class="color_preto">{{ ticket.ticket_id }}</span></h6>
+                    <a href="#" class="btn btn_verde color_preto">Imprimir ingresso</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="color_azul">Sem ingresso gerado neste evento ainda</p>
+        {% endfor %}
+    </div>
+</main>
+
+{% endblock %}
+{% block footer %}
+{% include "partials/footer/footer.html" %}
+{% endblock %}

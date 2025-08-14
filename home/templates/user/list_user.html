@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% block header %}
+{% include "partials/header/header.html" %}
+{% endblock %}
+
+<main class="container">
+    {% if messages %}
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 color_azul" id="messageModalLabel">Aviso</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        {% for message in messages %}
+                        <li class="{{ message.tags }} color_azul">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn_verde color_preto" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <h1 class="text-center color_azul">Lista de usuários</h1>
+    <div class="text-center mb-4">
+        <a href="{% url "register_user" %}" class="btn btn_verde color_preto">Cadastrar Usuário</a>
+    </div>
+    <div class="row">
+        {% for user in list_user %}
+        <div class="col-sm-4 mb-3 mb-sm-0">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title color_azul">Nome do usuário <span class="color_preto">{{ user.name }}</span>
+                    </h5>
+                    <h6 class="card-text color_azul">Email <span class="color_preto">{{ user.email }}</span></h6>
+                    <h6 class="card-text color_azul">CPF <span class="color_preto">{{ user.cpf }}</span></h6>
+                    <a href="{% url "update_user" user.id %}" class="btn btn_verde color_preto">Editar usuário</a>
+                    <a href="{% url "delete_user" user.id %}" class="btn btn_rosa color_preto">Apagar usuário</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+{% endblock %}
+{% block footer %}
+{% include "partials/footer/footer.html" %}
+{% endblock %}

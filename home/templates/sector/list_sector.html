@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% block header %}
+{% include "partials/header/header.html" %}
+{% endblock %}
+
+<main class="container">
+    {% if messages %}
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 color_azul" id="messageModalLabel">Aviso</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        {% for message in messages %}
+                        <li class="{{ message.tags }} color_azul">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn_verde color_preto" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <h1 class="text-center color_azul">Lista de setores</h1>
+    <div class="text-center mb-4">
+        <a href="{% url "register_sector" %}" class="btn btn_verde color_preto">Cadastrar Setor</a>
+        <a href="{% url "deteils_event" event.id %}" class="btn btn_rosa color_preto">Voltar</a>
+    </div>
+    <div class="row">
+        {% for setor in sectors %}
+        <div class="col-sm-4 mb-3 mb-sm-0">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title color_azul">Nome do setor <span class="color_preto">{{ setor.name }}</span>
+                    </h5>
+                    <h6 class="card-text color_azul">Preço evento: <span class="color_preto">{{ setor.price|floatformat:2 }}</span></h6>
+                    <h6 class="card-text color_azul">Evento ligado: <span class="color_preto">{{ setor.event.name }}</span></h6>
+                    <a href="{% url "update_sector" setor.id %}" class="btn btn_verde color_preto">Editar setor</a>
+                    <a href="{% url "delete_sector" setor.id %}" class="btn btn_rosa color_preto">Apagar setor</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="color_azul text-center">Sem Setor cadastrado no evento</p>
+        {% endfor %}
+    </div>
+</main>
+
+{% endblock %}
+{% block footer %}
+{% include "partials/footer/footer.html" %}
+{% endblock %}
